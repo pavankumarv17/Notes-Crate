@@ -1,4 +1,4 @@
-name: Note Valut Android Build
+name: Note Vault Android Build
 
 on:
   push:
@@ -26,11 +26,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-    - name: Set up Android SDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: false
-          packages: ''
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
@@ -55,12 +52,7 @@ jobs:
 
       - name: Build and test Android app
         run: |
-          gradle testDebugUnitTest assembleDebug --no-daemon
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: note-valut-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 30
+  
