@@ -1,20 +1,19 @@
-nname: Note Vault Android Build
+name: Note-Vault-Android-Build
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   android-build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
